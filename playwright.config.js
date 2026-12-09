@@ -11,7 +11,7 @@ const isCI = !!process.env.CI || !isLocal
 const oneMinute = 60 * 1000
 
 const baseURL = isLocal
-  ? process.env.BASE_URL || 'http://localhost:3000'
+  ? process.env.BASE_URL || 'https://pesticides-ocr-frontend.dev.cdp-int.defra.cloud'
   : `https://pesticides-ocr-frontend.${process.env.ENVIRONMENT}.cdp-int.defra.cloud`
 
 /**
