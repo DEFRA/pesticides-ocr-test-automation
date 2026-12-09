@@ -46,9 +46,7 @@ test.describe.serial('Pesticides OCR home page', () => {
   test('Should display the need help heading', async () => {
     await pesticidesOcrHomePage.needHelpHeading.scrollIntoViewIfNeeded()
 
-    await expect(pesticidesOcrHomePage.needHelpHeading).toHaveText(
-      'Need help?'
-    )
+    await expect(pesticidesOcrHomePage.needHelpHeading).toHaveText('Need help?')
   })
 
   test('Should display the helpline email link', async () => {
@@ -78,9 +76,7 @@ test.describe.serial('Pesticides OCR home page', () => {
   test('Should display the complaints procedure link', async () => {
     await pesticidesOcrHomePage.complaintsProcedureLink.scrollIntoViewIfNeeded()
 
-    await expect(
-      pesticidesOcrHomePage.complaintsProcedureLink
-    ).toHaveAttribute(
+    await expect(pesticidesOcrHomePage.complaintsProcedureLink).toHaveAttribute(
       'href',
       'https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs/about/complaints-procedure'
     )
