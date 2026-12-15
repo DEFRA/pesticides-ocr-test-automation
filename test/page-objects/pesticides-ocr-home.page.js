@@ -59,7 +59,7 @@ class PesticidesOcrHomePage extends Page {
 
   get startButton() {
     return this.page.getByRole('button', {
-      name: 'Start now'
+      name: 'Start'
     })
   }
 
