@@ -9,7 +9,8 @@
   "imports": {
     "#fixtures": "./test/fixtures/index.js",
     "#page-objects/*": "./test/page-objects/*.js",
-    "#data/*": "./test/data/*"
+    "#data/*": "./test/data/*",
+    "#config": "./test/config/index.js"
   },
   "scripts": {
     "clean": "node -e \"for (const d of ['allure-results', 'allure-report', 'test-results', 'playwright-report']) require('node:fs').rmSync(d, { recursive: true, force: true })\"",
@@ -41,6 +42,8 @@
     "allure-commandline": "2.46.1",
     "allure-playwright": "3.13.0",
     "browserstack-node-sdk": "1.79.0",
+    "convict": "6.2.5",
+    "dotenv": "18.0.10",
     "global-agent": "3.0.0",
     "undici": "7.30.2"
   },
