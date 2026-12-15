@@ -8,7 +8,8 @@
   },
   "imports": {
     "#fixtures": "./test/fixtures/index.js",
-    "#page-objects/*": "./test/page-objects/*.js"
+    "#page-objects/*": "./test/page-objects/*.js",
+    "#data/*": "./test/data/*"
   },
   "scripts": {
     "clean": "node -e \"for (const d of ['allure-results', 'allure-report', 'test-results', 'playwright-report']) require('node:fs').rmSync(d, { recursive: true, force: true })\"",

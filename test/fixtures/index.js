@@ -1,6 +1,9 @@
 import { test as base, expect } from '@playwright/test'
 
 import { PesticidesOcrHomePage } from '#page-objects/pesticides-ocr-home.page'
+import { WhatWouldYouLikeToDoPage } from '#page-objects/pesticides-ocr-page2-wwyltd.page'
+import { BusinessContactPage } from '#page-objects/pesticides-ocr-page3-business-contact.page'
+import { VerifyEmailPage } from '#page-objects/pesticides-ocr-page4-verify-email.page'
 
 /**
  * Page objects are exposed as fixtures so each test gets instances bound to its own `page`.
@@ -50,6 +53,18 @@ export const test = base.extend({
 
   pesticidesOcrHomePage: async ({ page }, use) => {
     await use(new PesticidesOcrHomePage(page))
+  },
+
+  whatWouldYouLikeToDoPage: async ({ page }, use) => {
+    await use(new WhatWouldYouLikeToDoPage(page))
+  },
+
+  businessContactPage: async ({ page }, use) => {
+    await use(new BusinessContactPage(page))
+  },
+
+  verifyEmailPage: async ({ page }, use) => {
+    await use(new VerifyEmailPage(page))
   }
 })
 

@@ -10,8 +10,21 @@ class Page {
     return this.page.locator('h1.govuk-heading-xl')
   }
 
-  open(path) {
-    return this.page.goto(path)
+  get acceptCookiesButton() {
+    return this.page.getByRole('button', { name: 'Accept analytics cookies' })
+  }
+
+  async dismissCookieBanner() {
+    try {
+      await this.acceptCookiesButton.click({ timeout: 3000 })
+    } catch {
+      // Cookie banner not present or already dismissed
+    }
+  }
+
+  async open(path) {
+    await this.page.goto(path)
+    await this.dismissCookieBanner()
   }
 }
 
