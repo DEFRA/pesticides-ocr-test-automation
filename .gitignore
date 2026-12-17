@@ -24,3 +24,9 @@ playwright-browserstack-sdk.config.*
 browserstack.err
 .playwright-mcp/
 .claude/settings.local.json
+
+# Temporary scratch file for inspecting live DOM during page object development
+# (see HELPER_NOTES.md) — never a real spec, never committed.
+test/specs/inspect.test.js
+inspect-output.html
+

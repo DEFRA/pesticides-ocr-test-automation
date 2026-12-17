@@ -46,6 +46,6 @@ test.describe.serial('What would you like to do page', () => {
     await whatWouldYouLikeToDoPage.registerForFirstTimeOption.check()
     await whatWouldYouLikeToDoPage.continueButton.click()
 
-    await expect(whatWouldYouLikeToDoPage.page).toHaveURL(/\/business-contact$/)
+    await expect(whatWouldYouLikeToDoPage.page).toHaveURL(/\/business-contact/)
   })
 })

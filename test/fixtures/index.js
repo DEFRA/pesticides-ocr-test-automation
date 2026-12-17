@@ -12,12 +12,18 @@ import { PesticideOcrDashboardPage } from '#page-objects/pesticide-ocr-dashboard
  */
 export const test = base.extend({
   /**
-   * Attaches a full-page screenshot to the report every time a page (or a new tab/popup)
+   * Attaches a full-page screenshot to the report every time any page (or a new tab/popup)
    * finishes loading, plus one of the final screen, so each screen in the journey is
    * visible whether the test passes or fails.
+   *
+   * Tracks at the `browser` level (not just the fixture's own `context`) because specs
+   * open their own page/context directly via `browser.newPage()` in `test.beforeAll` to
+   * share a single session across all tests in a `describe.serial` block — those pages
+   * live in a different context to the one the `context` fixture would normally provide,
+   * so they would otherwise never be screenshotted.
    */
   navigationScreenshots: [
-    async ({ context }, use, testInfo) => {
+    async ({ browser }, use, testInfo) => {
       const pending = []
       let count = 0
 
@@ -36,14 +42,35 @@ export const test = base.extend({
         page.on('load', () => pending.push(capture(page)))
       }
 
-      context.pages().forEach(track)
-      context.on('page', track)
+      const trackContext = (context) => {
+        // Capture pages that already exist (e.g. opened earlier in a beforeAll)
+        // immediately, as well as tracking future navigations/popups on them.
+        context.pages().forEach((page) => {
+          pending.push(capture(page))
+          track(page)
+        })
+        context.on('page', track)
+      }
+
+      browser.contexts().forEach(trackContext)
+
+      // Contexts/pages created after this fixture has set up (e.g. in a later
+      // test's beforeAll, or via browser.newPage()) are picked up here too.
+      const originalNewContext = browser.newContext.bind(browser)
+      browser.newContext = async (...args) => {
+        const context = await originalNewContext(...args)
+        trackContext(context)
+        return context
+      }
 
       await use()
 
+      browser.newContext = originalNewContext
+
       await Promise.all(pending)
 
-      const lastPage = context.pages().at(-1)
+      const lastContext = browser.contexts().at(-1)
+      const lastPage = lastContext?.pages().at(-1)
 
       if (lastPage) {
         await capture(lastPage, `Final screen (${testInfo.status})`)

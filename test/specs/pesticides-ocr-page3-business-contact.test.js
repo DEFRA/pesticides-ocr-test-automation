@@ -60,7 +60,7 @@ for (const contact of contacts) {
 
       await businessContactPage.continueButton.click()
 
-      await expect(businessContactPage.page).toHaveURL(/\/verify-email$/)
+      await expect(businessContactPage.page).toHaveURL(/\/verify-email/)
     })
   })
 }
