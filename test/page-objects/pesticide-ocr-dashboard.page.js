@@ -80,7 +80,20 @@ class PesticideOcrDashboardPage extends Page {
 
     await this.signInButton.click()
 
-    await this.microsoftUsernameInput.waitFor({ state: 'visible' })
+    // Clicking "Sign in" redirects across domains to Microsoft's identity
+    // platform (login.microsoftonline.com). In the CDP pipeline this traffic
+    // goes through a squid proxy (HTTP_PROXY), which can add real latency
+    // that isn't present locally, so wait generously for the redirect to
+    // land and the page to settle before looking for the username field.
+    await this.page.waitForURL(/login\.microsoftonline\.com/, {
+      timeout: 30000
+    })
+    await this.page.waitForLoadState('domcontentloaded')
+
+    await this.microsoftUsernameInput.waitFor({
+      state: 'visible',
+      timeout: 30000
+    })
     await this.microsoftUsernameInput.fill(username)
     logger.info('SSO username entered on Microsoft login page')
     await this.microsoftNextButton.click()
@@ -89,9 +102,13 @@ class PesticideOcrDashboardPage extends Page {
     // password field has fully rendered/initialised before we interact with
     // it — filling too early can silently leave the field empty.
     await this.page.getByRole('heading', { name: 'Enter password' }).waitFor({
-      state: 'visible'
+      state: 'visible',
+      timeout: 30000
     })
-    await this.microsoftPasswordInput.waitFor({ state: 'visible' })
+    await this.microsoftPasswordInput.waitFor({
+      state: 'visible',
+      timeout: 30000
+    })
     await this.microsoftPasswordInput.fill(password)
 
     // Guard against the fill silently not registering with the page's JS
@@ -103,7 +120,10 @@ class PesticideOcrDashboardPage extends Page {
     logger.info('SSO password entered on Microsoft login page')
     await this.microsoftSignInButton.click()
 
-    await this.staySignedInHeading.waitFor({ state: 'visible' })
+    await this.staySignedInHeading.waitFor({
+      state: 'visible',
+      timeout: 30000
+    })
     await this.staySignedInYesButton.click()
     logger.info('SSO sign in flow completed')
   }
