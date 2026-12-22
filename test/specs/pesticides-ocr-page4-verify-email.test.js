@@ -22,13 +22,13 @@ test.describe.serial('Verify email page', () => {
     await pesticidesOcrHomePage.startButton.click()
 
     await whatWouldYouLikeToDoPage.registerForFirstTimeOption.check()
-    await whatWouldYouLikeToDoPage.continueButton.click()
+    await whatWouldYouLikeToDoPage.clickContinue()
 
     await businessContactPage.contactNameInput.fill(contact.contactName)
     await businessContactPage.jobTitleInput.fill(contact.jobTitle)
     await businessContactPage.telephoneNumberInput.fill(contact.telephoneNumber)
     await businessContactPage.emailAddressInput.fill(contact.emailAddress)
-    await businessContactPage.continueButton.click()
+    await businessContactPage.clickContinue()
   })
 
   test.afterAll(async () => {

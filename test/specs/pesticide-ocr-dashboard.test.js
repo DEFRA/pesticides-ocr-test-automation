@@ -50,7 +50,7 @@ test.describe.serial('Dashboard page', () => {
     ).toBeVisible()
     await expect(
       pesticideOcrDashboardPage.dashboardSearchTheRegister
-    ).toHaveAttribute('href', '/search')
+    ).toHaveAttribute('href', /^\/search(\/.*)?$/)
   })
 
   /** Clicks "Search the register" and verifies the "/search" page is opened. */

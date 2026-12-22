@@ -152,12 +152,22 @@ class PesticideOcrDashboardSearchPage extends Page {
   }
 
   /**
-   * Enters a reference into the search input and submits the form.
+   * Enters a reference into the search input and submits the form, then
+   * waits for the results page to finish navigating/rendering (the form
+   * submits as a GET, reloading the page with `?search=...` and the results
+   * summary heading). This makes the helper deterministic on slower CI
+   * environments, where the next assertion could otherwise race ahead of
+   * the page actually updating.
    * @param {string} reference - e.g. "PPP-1A2-B3C"
    */
   async search(reference) {
     await this.searchInput.fill(reference)
-    await this.searchButton.click()
+    await Promise.all([
+      this.page.waitForURL(/\/search\?search=/, { timeout: 30000 }),
+      this.searchButton.click()
+    ])
+    await this.page.waitForLoadState('domcontentloaded')
+    await this.resultsSummary.waitFor({ state: 'visible', timeout: 30000 })
   }
 
   /**

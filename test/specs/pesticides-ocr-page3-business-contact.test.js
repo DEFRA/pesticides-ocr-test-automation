@@ -30,7 +30,7 @@ for (const contact of contacts) {
       await pesticidesOcrHomePage.startButton.click()
 
       await whatWouldYouLikeToDoPage.registerForFirstTimeOption.check()
-      await whatWouldYouLikeToDoPage.continueButton.click()
+      await whatWouldYouLikeToDoPage.clickContinue()
     })
 
     /** Closes the shared page once all tests in this describe block have run. */
@@ -58,7 +58,7 @@ for (const contact of contacts) {
       )
       await businessContactPage.emailAddressInput.fill(contact.emailAddress)
 
-      await businessContactPage.continueButton.click()
+      await businessContactPage.clickContinue()
 
       await expect(businessContactPage.page).toHaveURL(/\/verify-email/)
     })
