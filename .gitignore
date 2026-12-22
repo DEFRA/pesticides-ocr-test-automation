@@ -29,4 +29,6 @@ browserstack.err
 # (see HELPER_NOTES.md) — never a real spec, never committed.
 test/specs/inspect.test.js
 inspect-output.html
+inspect.spec.js
+tmp-inspect.js
 
