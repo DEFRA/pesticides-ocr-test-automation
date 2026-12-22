@@ -51,6 +51,19 @@ class BusinessContactPage extends Page {
     return this.page.getByRole('button', { name: 'Continue' })
   }
 
+  /**
+   * Clicks "Continue" and waits for the navigation to the next step
+   * (the "/verify-email" page) to complete. Waiting explicitly here avoids
+   * flakiness on slower environments, where the server-side redirect after
+   * submitting the form can take longer than the default assertion timeout.
+   */
+  async clickContinue() {
+    await Promise.all([
+      this.page.waitForURL(/\/verify-email/, { timeout: 30000 }),
+      this.continueButton.click()
+    ])
+  }
+
   /** Navigates directly to this page via the "/business-contact" path. */
   open() {
     return super.open('/business-contact')

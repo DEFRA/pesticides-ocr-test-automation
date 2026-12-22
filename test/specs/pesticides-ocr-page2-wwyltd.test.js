@@ -44,7 +44,7 @@ test.describe.serial('What would you like to do page', () => {
 
   test('Should navigate to the business contact page after choosing register for the first time and continuing', async () => {
     await whatWouldYouLikeToDoPage.registerForFirstTimeOption.check()
-    await whatWouldYouLikeToDoPage.continueButton.click()
+    await whatWouldYouLikeToDoPage.clickContinue()
 
     await expect(whatWouldYouLikeToDoPage.page).toHaveURL(/\/business-contact/)
   })

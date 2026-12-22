@@ -36,6 +36,19 @@ class WhatWouldYouLikeToDoPage extends Page {
     return this.page.getByRole('button', { name: 'Continue' })
   }
 
+  /**
+   * Clicks "Continue" and waits for the navigation to the next step
+   * (the "/business-contact" page) to complete. Waiting explicitly here
+   * avoids flakiness on slower environments, where the redirect after
+   * submitting can take longer than the default assertion timeout.
+   */
+  async clickContinue() {
+    await Promise.all([
+      this.page.waitForURL(/\/business-contact/, { timeout: 30000 }),
+      this.continueButton.click()
+    ])
+  }
+
   /** Navigates directly to this page via the "/start" path. */
   open() {
     return super.open('/start')
