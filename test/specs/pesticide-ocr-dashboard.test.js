@@ -42,4 +42,21 @@ test.describe.serial('Dashboard page', () => {
 
     await expect(pesticideOcrDashboardPage.dashboardHeading).toBeVisible()
   })
+
+  /** Verifies the "Search the register" link is visible and points to "/search". */
+  test('Should display the Search the register link', async () => {
+    await expect(
+      pesticideOcrDashboardPage.dashboardSearchTheRegister
+    ).toBeVisible()
+    await expect(
+      pesticideOcrDashboardPage.dashboardSearchTheRegister
+    ).toHaveAttribute('href', '/search')
+  })
+
+  /** Clicks "Search the register" and verifies the "/search" page is opened. */
+  test('Should navigate to the search page when Search the register is clicked', async () => {
+    await pesticideOcrDashboardPage.clickSearchTheRegister()
+
+    await expect(pesticideOcrDashboardPage.page).toHaveURL(/\/search/)
+  })
 })

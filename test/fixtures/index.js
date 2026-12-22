@@ -5,6 +5,7 @@ import { WhatWouldYouLikeToDoPage } from '#page-objects/pesticides-ocr-page2-wwy
 import { BusinessContactPage } from '#page-objects/pesticides-ocr-page3-business-contact.page'
 import { VerifyEmailPage } from '#page-objects/pesticides-ocr-page4-verify-email.page'
 import { PesticideOcrDashboardPage } from '#page-objects/pesticide-ocr-dashboard.page'
+import { PesticideOcrDashboardSearchPage } from '#page-objects/pesticide-ocr-dashboard-page2-search.page'
 
 /**
  * Page objects are exposed as fixtures so each test gets instances bound to its own `page`.
@@ -97,6 +98,10 @@ export const test = base.extend({
 
   pesticideOcrDashboardPage: async ({ page }, use) => {
     await use(new PesticideOcrDashboardPage(page))
+  },
+
+  pesticideOcrDashboardSearchPage: async ({ page }, use) => {
+    await use(new PesticideOcrDashboardSearchPage(page))
   }
 })
 

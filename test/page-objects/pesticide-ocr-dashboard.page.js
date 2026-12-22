@@ -54,6 +54,20 @@ class PesticideOcrDashboardPage extends Page {
     return this.page.getByRole('heading', { name: 'OCR Register dashboard' })
   }
 
+  /** The "Search the register" link on the dashboard, pointing to "/search". */
+  get dashboardSearchTheRegister() {
+    return this.page
+      .getByRole('main')
+      .getByRole('link', { name: 'Search the register', exact: true })
+  }
+
+  /** Clicks "Search the register" and waits for the "/search" page to load. */
+  async clickSearchTheRegister() {
+    await this.dashboardSearchTheRegister.click()
+    await this.page.waitForURL(/\/search/)
+    logger.info('Navigated to Search the register page')
+  }
+
   /**
    * Performs the full SSO sign in flow:
    * 1. Clicks "Sign in" on the dashboard page, redirecting to Microsoft login.
