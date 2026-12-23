@@ -64,6 +64,51 @@ class PesticideOcrDashboardSearchPage extends Page {
     return this.resultsTableRows.locator('td.govuk-table__cell:nth-child(5)')
   }
 
+  /** The "Reference" column cells (1st column). Rendered as `<th scope="row">`, not `<td>`, unlike the other columns. */
+  get resultsTableReferenceCells() {
+    return this.resultsTableRows.locator('th.govuk-table__header')
+  }
+
+  /** The "Business name" column cells (2nd column) for every row on the current page. */
+  get resultsTableBusinessNameCells() {
+    return this.resultsTableRows.locator('td.govuk-table__cell:nth-child(2)')
+  }
+
+  /** The "Contact" column cells (3rd column) for every row on the current page. */
+  get resultsTableContactCells() {
+    return this.resultsTableRows.locator('td.govuk-table__cell:nth-child(3)')
+  }
+
+  /** The "Postcode" column cells (4th column) for every row on the current page. */
+  get resultsTablePostcodeCells() {
+    return this.resultsTableRows.locator('td.govuk-table__cell:nth-child(4)')
+  }
+
+  /**
+   * Reads every row of the results table on the current page into plain
+   * objects keyed by column name, e.g.
+   * `{ reference, businessName, contact, postcode, registered }`.
+   * @returns {Promise<{reference: string, businessName: string, contact: string, postcode: string, registered: string}[]>}
+   */
+  async getRowsData() {
+    const [references, businessNames, contacts, postcodes, registered] =
+      await Promise.all([
+        this.resultsTableReferenceCells.allInnerTexts(),
+        this.resultsTableBusinessNameCells.allInnerTexts(),
+        this.resultsTableContactCells.allInnerTexts(),
+        this.resultsTablePostcodeCells.allInnerTexts(),
+        this.resultsTableRegisteredCells.allInnerTexts()
+      ])
+
+    return references.map((reference, index) => ({
+      reference: reference.trim(),
+      businessName: businessNames[index]?.trim(),
+      contact: contacts[index]?.trim(),
+      postcode: postcodes[index]?.trim(),
+      registered: registered[index]?.trim()
+    }))
+  }
+
   /**
    * Reads the "Registered" column date text for every row on the current
    * page, e.g. "25 November 2026", and parses them into `Date` objects in
@@ -158,16 +203,33 @@ class PesticideOcrDashboardSearchPage extends Page {
    * summary heading). This makes the helper deterministic on slower CI
    * environments, where the next assertion could otherwise race ahead of
    * the page actually updating.
+   *
+   * Also waits for the results table's rows to actually be present (not
+   * just the summary heading), since the table can be populated slightly
+   * after the heading renders (e.g. client-side hydration) - without this,
+   * callers that read row data immediately after `search()` can
+   * intermittently see zero rows.
    * @param {string} reference - e.g. "PPP-1A2-B3C"
    */
   async search(reference) {
     await this.searchInput.fill(reference)
     await Promise.all([
-      this.page.waitForURL(/\/search\?search=/, { timeout: 30000 }),
+      this.page.waitForURL(/\/search(\/.*)?\?search=/, { timeout: 30000 }),
       this.searchButton.click()
     ])
     await this.page.waitForLoadState('domcontentloaded')
     await this.resultsSummary.waitFor({ state: 'visible', timeout: 30000 })
+
+    // Only wait (briefly) for rows if the summary indicates there are any -
+    // a genuine zero-result search never renders a <table>, so waiting the
+    // full 30s for it here would make every "no matches" search needlessly
+    // slow. `getRowsData()` correctly returns `[]` in that case regardless.
+    const totalResults = await this.getResultsCount()
+    if (totalResults > 0) {
+      await this.resultsTableRows
+        .first()
+        .waitFor({ state: 'visible', timeout: 10000 })
+    }
   }
 
   /**
